@@ -1,20 +1,34 @@
-# README
+# SOLMIX · cocktail machine software
 
-## About
+Software for a real cocktail machine: a guest scans a QR code, picks a recipe, and nine pumps pour the drink. Built for a client and used at an event with 250 guests.
 
-This is the official Wails React-TS template.
+**[Phone web app](https://solmix-bar.vercel.app)** · [Case study](https://artur-yediharov.vercel.app)
 
-You can configure the project by editing `wails.json`. More information about the project settings can be found
-here: https://wails.io/docs/reference/project-config
+![The machine and its interface](docs/mockup-machine.webp)
 
-## Live Development
+## How it works
+1. The guest picks or mixes a drink on the touch screen or on the phone web app.
+2. The phone encodes all nine pump values into a CODE128 barcode; a USB scanner on the machine reads it. No Wi-Fi, no pairing, no server.
+3. The Go controller turns millilitres into pump runtimes from each pump's measured flow rate and switches the pumps through the Raspberry Pi GPIO pins.
 
-To run in live development mode, run `wails dev` in the project directory. This will run a Vite development
-server that will provide very fast hot reload of your frontend changes. If you want to develop in a browser
-and have access to your Go methods, there is also a dev server that runs on http://localhost:34115. Connect
-to this in your browser, and you can call your Go code from devtools.
+## Features (this repository: controller and touch screen)
+- Fullscreen kiosk app (Wails) with recipe grid, recipe view and a live progress dial
+- A separate phone web app lets guests mix their own drink, locked to 200 ml per glass and 50 ml of alcohol
+- Tracks how much liquid is left in each container (`amounts.json`)
+- Admin screen to calibrate and prime every pump
 
-## Building
+## Tech stack
+Go · Wails · React · TypeScript · Tailwind CSS · go-rpio (Raspberry Pi GPIO) · Docker (ARMv7 build)
 
-To build a redistributable, production mode package, use `wails build`.
-# SOLMIX-soft-for-cocktail-automat-GOlang-React-Wails
+## Screenshots
+| Menu | Recipe | Pouring |
+|---|---|---|
+| ![](docs/menu.webp) | ![](docs/recipe.webp) | ![](docs/progress.webp) |
+
+## Run it
+```bash
+wails dev      # development with hot reload
+wails build    # production build
+```
+
+To build for the Raspberry Pi (ARMv7), use the `Dockerfile`.
